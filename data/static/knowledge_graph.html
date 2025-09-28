@@ -1,0 +1,259 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+             #loadingBar {
+                 position:absolute;
+                 top:0px;
+                 left:0px;
+                 width: 100%;
+                 height: 600px;
+                 background-color:rgba(200,200,200,0.8);
+                 -webkit-transition: all 0.5s ease;
+                 -moz-transition: all 0.5s ease;
+                 -ms-transition: all 0.5s ease;
+                 -o-transition: all 0.5s ease;
+                 transition: all 0.5s ease;
+                 opacity:1;
+             }
+
+             #bar {
+                 position:absolute;
+                 top:0px;
+                 left:0px;
+                 width:20px;
+                 height:20px;
+                 margin:auto auto auto auto;
+                 border-radius:11px;
+                 border:2px solid rgba(30,30,30,0.05);
+                 background: rgb(0, 173, 246); /* Old browsers */
+                 box-shadow: 2px 0px 4px rgba(0,0,0,0.4);
+             }
+
+             #border {
+                 position:absolute;
+                 top:10px;
+                 left:10px;
+                 width:500px;
+                 height:23px;
+                 margin:auto auto auto auto;
+                 box-shadow: 0px 0px 4px rgba(0,0,0,0.2);
+                 border-radius:10px;
+             }
+
+             #text {
+                 position:absolute;
+                 top:8px;
+                 left:530px;
+                 width:30px;
+                 height:50px;
+                 margin:auto auto auto auto;
+                 font-size:22px;
+                 color: #000000;
+             }
+
+             div.outerBorder {
+                 position:relative;
+                 top:400px;
+                 width:600px;
+                 height:44px;
+                 margin:auto auto auto auto;
+                 border:8px solid rgba(0,0,0,0.1);
+                 background: rgb(252,252,252); /* Old browsers */
+                 background: -moz-linear-gradient(top,  rgba(252,252,252,1) 0%, rgba(237,237,237,1) 100%); /* FF3.6+ */
+                 background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(252,252,252,1)), color-stop(100%,rgba(237,237,237,1))); /* Chrome,Safari4+ */
+                 background: -webkit-linear-gradient(top,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* Chrome10+,Safari5.1+ */
+                 background: -o-linear-gradient(top,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* Opera 11.10+ */
+                 background: -ms-linear-gradient(top,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* IE10+ */
+                 background: linear-gradient(to bottom,  rgba(252,252,252,1) 0%,rgba(237,237,237,1) 100%); /* W3C */
+                 filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fcfcfc', endColorstr='#ededed',GradientType=0 ); /* IE6-9 */
+                 border-radius:72px;
+                 box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+             }
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+            <div id="loadingBar">
+              <div class="outerBorder">
+                <div id="text">0%</div>
+                <div id="border">
+                  <div id="bar"></div>
+                </div>
+              </div>
+            </div>
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 Mice in Bion-M 1 space mission: training...", "label": "\ud83d\udcc4 Mice in Bion-M 1 space mission: training...", "shape": "dot", "size": 20}, {"color": "lightgreen", "font": {"color": "black"}, "id": "16-year", "label": "16-year", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "hiatus", "label": "hiatus", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "resumed", "label": "resumed", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "program", "label": "program", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "biomedical", "label": "biomedical", "shape": "dot", "size": 15}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 Microgravity induces pelvic bone loss th...", "label": "\ud83d\udcc4 Microgravity induces pelvic bone loss th...", "shape": "dot", "size": 20}, {"color": "lightgreen", "font": {"color": "black"}, "id": "dynamically", "label": "dynamically", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "remodeled", "label": "remodeled", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "requires", "label": "requires", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "gravity-mediated", "label": "gravity-mediated", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "mechanical", "label": "mechanical", "shape": "dot", "size": 15}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 Stem Cell Health and Tissue Regeneration...", "label": "\ud83d\udcc4 Stem Cell Health and Tissue Regeneration...", "shape": "dot", "size": 20}, {"color": "lightgreen", "font": {"color": "black"}, "id": "Microgravity", "label": "Microgravity", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "defined", "label": "defined", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "minimal", "label": "minimal", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "gravitational", "label": "gravitational", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "forces", "label": "forces", "shape": "dot", "size": 15}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 Microgravity Reduces the Differentiation...", "label": "\ud83d\udcc4 Microgravity Reduces the Differentiation...", "shape": "dot", "size": 20}, {"color": "lightgreen", "font": {"color": "black"}, "id": "Therapeutic", "label": "Therapeutic", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "effects", "label": "effects", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "stem-cell", "label": "stem-cell", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "transplantations", "label": "transplantations", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "limited", "label": "limited", "shape": "dot", "size": 15}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 Microgravity validation of a novel syste...", "label": "\ud83d\udcc4 Microgravity validation of a novel syste...", "shape": "dot", "size": 20}, {"color": "lightgreen", "font": {"color": "black"}, "id": "International", "label": "International", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "Station", "label": "Station", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "National", "label": "National", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "Laboratory", "label": "Laboratory", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "dedicated", "label": "dedicated", "shape": "dot", "size": 15}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 Spaceflight Modulates the Expression of ...", "label": "\ud83d\udcc4 Spaceflight Modulates the Expression of ...", "shape": "dot", "size": 20}, {"color": "lightgreen", "font": {"color": "black"}, "id": "Spaceflight", "label": "Spaceflight", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "cardiovascular", "label": "cardiovascular", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "changes", "label": "changes", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "microgravity-induced", "label": "microgravity-induced", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "redistribution", "label": "redistribution", "shape": "dot", "size": 15}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 Dose- and Ion-Dependent Effects in the O...", "label": "\ud83d\udcc4 Dose- and Ion-Dependent Effects in the O...", "shape": "dot", "size": 20}, {"color": "lightgreen", "font": {"color": "black"}, "id": "radiation", "label": "radiation", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "skeletal", "label": "skeletal", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "subsequent", "label": "subsequent", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "Irradiation", "label": "Irradiation", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "acutely", "label": "acutely", "shape": "dot", "size": 15}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 Effects of ex vivo ionizing radiation on...", "label": "\ud83d\udcc4 Effects of ex vivo ionizing radiation on...", "shape": "dot", "size": 20}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 GeneLab database analyses suggest long-t...", "label": "\ud83d\udcc4 GeneLab database analyses suggest long-t...", "shape": "dot", "size": 20}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 NASA GeneLab platform utilized for biolo...", "label": "\ud83d\udcc4 NASA GeneLab platform utilized for biolo...", "shape": "dot", "size": 20}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 Extraterrestrial Gynecology: Could Space...", "label": "\ud83d\udcc4 Extraterrestrial Gynecology: Could Space...", "shape": "dot", "size": 20}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 From the bench to exploration medicine: ...", "label": "\ud83d\udcc4 From the bench to exploration medicine: ...", "shape": "dot", "size": 20}, {"color": "lightgreen", "font": {"color": "black"}, "id": "Biology", "label": "Biology", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "Research", "label": "Research", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "Program", "label": "Program", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "entities", "label": "entities", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "recently", "label": "recently", "shape": "dot", "size": 15}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 High-precision method for cyclic loading...", "label": "\ud83d\udcc4 High-precision method for cyclic loading...", "shape": "dot", "size": 20}, {"color": "lightgreen", "font": {"color": "black"}, "id": "potentially", "label": "potentially", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "important", "label": "important", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "quality", "label": "quality", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "characteristic", "label": "characteristic", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "response", "label": "response", "shape": "dot", "size": 15}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 AtRabD2b and AtRabD2c have overlapping f...", "label": "\ud83d\udcc4 AtRabD2b and AtRabD2c have overlapping f...", "shape": "dot", "size": 20}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 Functional redundancy between trans-Golg...", "label": "\ud83d\udcc4 Functional redundancy between trans-Golg...", "shape": "dot", "size": 20}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 The Drosophila SUN protein Spag4 coopera...", "label": "\ud83d\udcc4 The Drosophila SUN protein Spag4 coopera...", "shape": "dot", "size": 20}, {"color": "lightgreen", "font": {"color": "black"}, "id": "brittle", "label": "brittle", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "exposed", "label": "exposed", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "ionizing", "label": "ionizing", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "clinically", "label": "clinically", "shape": "dot", "size": 15}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 Absence of gamma-sarcoglycan alters the ...", "label": "\ud83d\udcc4 Absence of gamma-sarcoglycan alters the ...", "shape": "dot", "size": 20}, {"color": "lightgreen", "font": {"color": "black"}, "id": "dystrophin", "label": "dystrophin", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "glycoprotein", "label": "glycoprotein", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "complex", "label": "complex", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "located", "label": "located", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "sarcolemma", "label": "sarcolemma", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "GTPases", "label": "GTPases", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "regulators", "label": "regulators", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "endomembrane", "label": "endomembrane", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "trafficking", "label": "trafficking", "shape": "dot", "size": 15}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 TNO1 is involved in salt tolerance and v...", "label": "\ud83d\udcc4 TNO1 is involved in salt tolerance and v...", "shape": "dot", "size": 20}, {"color": "lightgreen", "font": {"color": "black"}, "id": "Arabidopsis", "label": "Arabidopsis", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "thaliana", "label": "thaliana", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "soluble", "label": "soluble", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "-ethylmaleimide-sensitive", "label": "-ethylmaleimide-sensitive", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "process", "label": "process", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "membrane", "label": "membrane", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "present", "label": "present", "shape": "dot", "size": 15}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 Root growth movements: Waving and skewin...", "label": "\ud83d\udcc4 Root growth movements: Waving and skewin...", "shape": "dot", "size": 20}, {"color": "lightgreen", "font": {"color": "black"}, "id": "movement", "label": "movement", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "ability", "label": "ability", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "interact", "label": "interact", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "environment", "label": "environment", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "maximize", "label": "maximize", "shape": "dot", "size": 15}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 TNO1, a TGN-localized SNARE-interacting ...", "label": "\ud83d\udcc4 TNO1, a TGN-localized SNARE-interacting ...", "shape": "dot", "size": 20}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 Gravitropism and lateral root emergence ...", "label": "\ud83d\udcc4 Gravitropism and lateral root emergence ...", "shape": "dot", "size": 20}, {"color": "lightgreen", "font": {"color": "black"}, "id": "network", "label": "network", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "dynamic", "label": "dynamic", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "organelle", "label": "organelle", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "functions", "label": "functions", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "station", "label": "station", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "Maintaining", "label": "Maintaining", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "proximity", "label": "proximity", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "centrosomes", "label": "centrosomes", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "several", "label": "several", "shape": "dot", "size": 15}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 Toll mediated infection response is alte...", "label": "\ud83d\udcc4 Toll mediated infection response is alte...", "shape": "dot", "size": 20}, {"color": "lightgreen", "font": {"color": "black"}, "id": "presents", "label": "presents", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "unlimited", "label": "unlimited", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "opportunities", "label": "opportunities", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "exploration", "label": "exploration", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "discovery", "label": "discovery", "shape": "dot", "size": 15}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 Aging and putative frailty biomarkers ar...", "label": "\ud83d\udcc4 Aging and putative frailty biomarkers ar...", "shape": "dot", "size": 20}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 Multi-omics analysis of multiple mission...", "label": "\ud83d\udcc4 Multi-omics analysis of multiple mission...", "shape": "dot", "size": 20}, {"color": "lightgreen", "font": {"color": "black"}, "id": "official", "label": "official", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "website", "label": "website", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "government", "label": "government", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "considered", "label": "considered", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "astronauts?", "label": "astronauts?", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "cardiac", "label": "cardiac", "shape": "dot", "size": 15}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 FAIRness and usability for open-access o...", "label": "\ud83d\udcc4 FAIRness and usability for open-access o...", "shape": "dot", "size": 20}, {"color": "lightgreen", "font": {"color": "black"}, "id": "sharing", "label": "sharing", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "crucial", "label": "crucial", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "biological", "label": "biological", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "research", "label": "research", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "community", "label": "community", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "Background", "label": "Background", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "Ionizing", "label": "Ionizing", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "galactic", "label": "galactic", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "factors", "label": "factors", "shape": "dot", "size": 15}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 Circulating miRNA spaceflight signature ...", "label": "\ud83d\udcc4 Circulating miRNA spaceflight signature ...", "shape": "dot", "size": 20}, {"color": "lightgreen", "font": {"color": "black"}, "id": "identified", "label": "identified", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "validated", "label": "validated", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "spaceflight-associated", "label": "spaceflight-associated", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "microRNA", "label": "microRNA", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "miRNA", "label": "miRNA", "shape": "dot", "size": 15}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 Machine learning algorithm to characteri...", "label": "\ud83d\udcc4 Machine learning algorithm to characteri...", "shape": "dot", "size": 20}, {"color": "lightgreen", "font": {"color": "black"}, "id": "Antimicrobial", "label": "Antimicrobial", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "resistance", "label": "resistance", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "detrimental", "label": "detrimental", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "equally", "label": "equally", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "concerning", "label": "concerning", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "extremely", "label": "extremely", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "hostile", "label": "hostile", "shape": "dot", "size": 15}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 Muscle atrophy phenotype gene expression...", "label": "\ud83d\udcc4 Muscle atrophy phenotype gene expression...", "shape": "dot", "size": 20}, {"color": "lightgreen", "font": {"color": "black"}, "id": "expansion", "label": "expansion", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "hampered", "label": "hampered", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "physiological", "label": "physiological", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "spaceflight", "label": "spaceflight", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "affected", "label": "affected", "shape": "dot", "size": 15}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 Chromosomal positioning and epigenetic a...", "label": "\ud83d\udcc4 Chromosomal positioning and epigenetic a...", "shape": "dot", "size": 20}, {"color": "lightgreen", "font": {"color": "black"}, "id": "Despite", "label": "Despite", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "surging", "label": "surging", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "interest", "label": "interest", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "decades", "label": "decades", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "impacts", "label": "impacts", "shape": "dot", "size": 15}, {"color": "lightblue", "font": {"color": "black"}, "id": "\ud83d\udcc4 A comprehensive SARS-CoV-2 and COVID-19 ...", "label": "\ud83d\udcc4 A comprehensive SARS-CoV-2 and COVID-19 ...", "shape": "dot", "size": 20}, {"color": "lightgreen", "font": {"color": "black"}, "id": "COVID-19", "label": "COVID-19", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "disease", "label": "disease", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "SARS-CoV-2", "label": "SARS-CoV-2", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "significant", "label": "significant", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "morbidity", "label": "morbidity", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "inherent", "label": "inherent", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "health", "label": "health", "shape": "dot", "size": 15}, {"color": "lightgreen", "font": {"color": "black"}, "id": "leading", "label": "leading", "shape": "dot", "size": 15}]);
+                  edges = new vis.DataSet([{"from": "\ud83d\udcc4 Mice in Bion-M 1 space mission: training...", "to": "16-year", "width": 1}, {"from": "\ud83d\udcc4 Mice in Bion-M 1 space mission: training...", "to": "hiatus", "width": 1}, {"from": "\ud83d\udcc4 Mice in Bion-M 1 space mission: training...", "to": "resumed", "width": 1}, {"from": "\ud83d\udcc4 Mice in Bion-M 1 space mission: training...", "to": "program", "width": 1}, {"from": "\ud83d\udcc4 Mice in Bion-M 1 space mission: training...", "to": "biomedical", "width": 1}, {"from": "\ud83d\udcc4 Microgravity induces pelvic bone loss th...", "to": "dynamically", "width": 1}, {"from": "\ud83d\udcc4 Microgravity induces pelvic bone loss th...", "to": "remodeled", "width": 1}, {"from": "\ud83d\udcc4 Microgravity induces pelvic bone loss th...", "to": "requires", "width": 1}, {"from": "\ud83d\udcc4 Microgravity induces pelvic bone loss th...", "to": "gravity-mediated", "width": 1}, {"from": "\ud83d\udcc4 Microgravity induces pelvic bone loss th...", "to": "mechanical", "width": 1}, {"from": "\ud83d\udcc4 Stem Cell Health and Tissue Regeneration...", "to": "Microgravity", "width": 1}, {"from": "\ud83d\udcc4 Stem Cell Health and Tissue Regeneration...", "to": "defined", "width": 1}, {"from": "\ud83d\udcc4 Stem Cell Health and Tissue Regeneration...", "to": "minimal", "width": 1}, {"from": "\ud83d\udcc4 Stem Cell Health and Tissue Regeneration...", "to": "gravitational", "width": 1}, {"from": "\ud83d\udcc4 Stem Cell Health and Tissue Regeneration...", "to": "forces", "width": 1}, {"from": "\ud83d\udcc4 Microgravity Reduces the Differentiation...", "to": "Therapeutic", "width": 1}, {"from": "\ud83d\udcc4 Microgravity Reduces the Differentiation...", "to": "effects", "width": 1}, {"from": "\ud83d\udcc4 Microgravity Reduces the Differentiation...", "to": "stem-cell", "width": 1}, {"from": "\ud83d\udcc4 Microgravity Reduces the Differentiation...", "to": "transplantations", "width": 1}, {"from": "\ud83d\udcc4 Microgravity Reduces the Differentiation...", "to": "limited", "width": 1}, {"from": "\ud83d\udcc4 Microgravity validation of a novel syste...", "to": "International", "width": 1}, {"from": "\ud83d\udcc4 Microgravity validation of a novel syste...", "to": "Station", "width": 1}, {"from": "\ud83d\udcc4 Microgravity validation of a novel syste...", "to": "National", "width": 1}, {"from": "\ud83d\udcc4 Microgravity validation of a novel syste...", "to": "Laboratory", "width": 1}, {"from": "\ud83d\udcc4 Microgravity validation of a novel syste...", "to": "dedicated", "width": 1}, {"from": "\ud83d\udcc4 Spaceflight Modulates the Expression of ...", "to": "Spaceflight", "width": 1}, {"from": "\ud83d\udcc4 Spaceflight Modulates the Expression of ...", "to": "cardiovascular", "width": 1}, {"from": "\ud83d\udcc4 Spaceflight Modulates the Expression of ...", "to": "changes", "width": 1}, {"from": "\ud83d\udcc4 Spaceflight Modulates the Expression of ...", "to": "microgravity-induced", "width": 1}, {"from": "\ud83d\udcc4 Spaceflight Modulates the Expression of ...", "to": "redistribution", "width": 1}, {"from": "\ud83d\udcc4 Dose- and Ion-Dependent Effects in the O...", "to": "radiation", "width": 1}, {"from": "\ud83d\udcc4 Dose- and Ion-Dependent Effects in the O...", "to": "skeletal", "width": 1}, {"from": "\ud83d\udcc4 Dose- and Ion-Dependent Effects in the O...", "to": "subsequent", "width": 1}, {"from": "\ud83d\udcc4 Dose- and Ion-Dependent Effects in the O...", "to": "Irradiation", "width": 1}, {"from": "\ud83d\udcc4 Dose- and Ion-Dependent Effects in the O...", "to": "acutely", "width": 1}, {"from": "radiation", "to": "\ud83d\udcc4 Effects of ex vivo ionizing radiation on...", "width": 1}, {"from": "radiation", "to": "\ud83d\udcc4 GeneLab database analyses suggest long-t...", "width": 1}, {"from": "radiation", "to": "\ud83d\udcc4 NASA GeneLab platform utilized for biolo...", "width": 1}, {"from": "radiation", "to": "\ud83d\udcc4 Extraterrestrial Gynecology: Could Space...", "width": 1}, {"from": "\ud83d\udcc4 From the bench to exploration medicine: ...", "to": "Biology", "width": 1}, {"from": "\ud83d\udcc4 From the bench to exploration medicine: ...", "to": "Research", "width": 1}, {"from": "\ud83d\udcc4 From the bench to exploration medicine: ...", "to": "Program", "width": 1}, {"from": "\ud83d\udcc4 From the bench to exploration medicine: ...", "to": "entities", "width": 1}, {"from": "\ud83d\udcc4 From the bench to exploration medicine: ...", "to": "recently", "width": 1}, {"from": "recently", "to": "\ud83d\udcc4 GeneLab database analyses suggest long-t...", "width": 1}, {"from": "\ud83d\udcc4 High-precision method for cyclic loading...", "to": "potentially", "width": 1}, {"from": "\ud83d\udcc4 High-precision method for cyclic loading...", "to": "important", "width": 1}, {"from": "\ud83d\udcc4 High-precision method for cyclic loading...", "to": "quality", "width": 1}, {"from": "\ud83d\udcc4 High-precision method for cyclic loading...", "to": "characteristic", "width": 1}, {"from": "\ud83d\udcc4 High-precision method for cyclic loading...", "to": "response", "width": 1}, {"from": "important", "to": "\ud83d\udcc4 AtRabD2b and AtRabD2c have overlapping f...", "width": 1}, {"from": "important", "to": "\ud83d\udcc4 Functional redundancy between trans-Golg...", "width": 1}, {"from": "important", "to": "\ud83d\udcc4 The Drosophila SUN protein Spag4 coopera...", "width": 1}, {"from": "\ud83d\udcc4 Effects of ex vivo ionizing radiation on...", "to": "brittle", "width": 1}, {"from": "\ud83d\udcc4 Effects of ex vivo ionizing radiation on...", "to": "exposed", "width": 1}, {"from": "\ud83d\udcc4 Effects of ex vivo ionizing radiation on...", "to": "ionizing", "width": 1}, {"from": "\ud83d\udcc4 Effects of ex vivo ionizing radiation on...", "to": "clinically", "width": 1}, {"from": "ionizing", "to": "\ud83d\udcc4 Extraterrestrial Gynecology: Could Space...", "width": 1}, {"from": "\ud83d\udcc4 Absence of gamma-sarcoglycan alters the ...", "to": "dystrophin", "width": 1}, {"from": "\ud83d\udcc4 Absence of gamma-sarcoglycan alters the ...", "to": "glycoprotein", "width": 1}, {"from": "\ud83d\udcc4 Absence of gamma-sarcoglycan alters the ...", "to": "complex", "width": 1}, {"from": "\ud83d\udcc4 Absence of gamma-sarcoglycan alters the ...", "to": "located", "width": 1}, {"from": "\ud83d\udcc4 Absence of gamma-sarcoglycan alters the ...", "to": "sarcolemma", "width": 1}, {"from": "\ud83d\udcc4 AtRabD2b and AtRabD2c have overlapping f...", "to": "GTPases", "width": 1}, {"from": "\ud83d\udcc4 AtRabD2b and AtRabD2c have overlapping f...", "to": "regulators", "width": 1}, {"from": "\ud83d\udcc4 AtRabD2b and AtRabD2c have overlapping f...", "to": "endomembrane", "width": 1}, {"from": "\ud83d\udcc4 AtRabD2b and AtRabD2c have overlapping f...", "to": "trafficking", "width": 1}, {"from": "trafficking", "to": "\ud83d\udcc4 Functional redundancy between trans-Golg...", "width": 1}, {"from": "\ud83d\udcc4 TNO1 is involved in salt tolerance and v...", "to": "Arabidopsis", "width": 1}, {"from": "\ud83d\udcc4 TNO1 is involved in salt tolerance and v...", "to": "thaliana", "width": 1}, {"from": "\ud83d\udcc4 TNO1 is involved in salt tolerance and v...", "to": "soluble", "width": 1}, {"from": "\ud83d\udcc4 TNO1 is involved in salt tolerance and v...", "to": "-ethylmaleimide-sensitive", "width": 1}, {"from": "\ud83d\udcc4 Functional redundancy between trans-Golg...", "to": "process", "width": 1}, {"from": "\ud83d\udcc4 Functional redundancy between trans-Golg...", "to": "membrane", "width": 1}, {"from": "\ud83d\udcc4 Functional redundancy between trans-Golg...", "to": "present", "width": 1}, {"from": "\ud83d\udcc4 Root growth movements: Waving and skewin...", "to": "movement", "width": 1}, {"from": "\ud83d\udcc4 Root growth movements: Waving and skewin...", "to": "ability", "width": 1}, {"from": "\ud83d\udcc4 Root growth movements: Waving and skewin...", "to": "interact", "width": 1}, {"from": "\ud83d\udcc4 Root growth movements: Waving and skewin...", "to": "environment", "width": 1}, {"from": "\ud83d\udcc4 Root growth movements: Waving and skewin...", "to": "maximize", "width": 1}, {"from": "movement", "to": "\ud83d\udcc4 TNO1, a TGN-localized SNARE-interacting ...", "width": 1}, {"from": "ability", "to": "\ud83d\udcc4 TNO1, a TGN-localized SNARE-interacting ...", "width": 1}, {"from": "interact", "to": "\ud83d\udcc4 TNO1, a TGN-localized SNARE-interacting ...", "width": 1}, {"from": "environment", "to": "\ud83d\udcc4 TNO1, a TGN-localized SNARE-interacting ...", "width": 1}, {"from": "environment", "to": "\ud83d\udcc4 Extraterrestrial Gynecology: Could Space...", "width": 1}, {"from": "maximize", "to": "\ud83d\udcc4 TNO1, a TGN-localized SNARE-interacting ...", "width": 1}, {"from": "\ud83d\udcc4 Gravitropism and lateral root emergence ...", "to": "network", "width": 1}, {"from": "\ud83d\udcc4 Gravitropism and lateral root emergence ...", "to": "dynamic", "width": 1}, {"from": "\ud83d\udcc4 Gravitropism and lateral root emergence ...", "to": "organelle", "width": 1}, {"from": "\ud83d\udcc4 Gravitropism and lateral root emergence ...", "to": "functions", "width": 1}, {"from": "\ud83d\udcc4 Gravitropism and lateral root emergence ...", "to": "station", "width": 1}, {"from": "\ud83d\udcc4 The Drosophila SUN protein Spag4 coopera...", "to": "Maintaining", "width": 1}, {"from": "\ud83d\udcc4 The Drosophila SUN protein Spag4 coopera...", "to": "proximity", "width": 1}, {"from": "\ud83d\udcc4 The Drosophila SUN protein Spag4 coopera...", "to": "centrosomes", "width": 1}, {"from": "\ud83d\udcc4 The Drosophila SUN protein Spag4 coopera...", "to": "several", "width": 1}, {"from": "\ud83d\udcc4 Toll mediated infection response is alte...", "to": "presents", "width": 1}, {"from": "\ud83d\udcc4 Toll mediated infection response is alte...", "to": "unlimited", "width": 1}, {"from": "\ud83d\udcc4 Toll mediated infection response is alte...", "to": "opportunities", "width": 1}, {"from": "\ud83d\udcc4 Toll mediated infection response is alte...", "to": "exploration", "width": 1}, {"from": "\ud83d\udcc4 Toll mediated infection response is alte...", "to": "discovery", "width": 1}, {"from": "exploration", "to": "\ud83d\udcc4 Aging and putative frailty biomarkers ar...", "width": 1}, {"from": "\ud83d\udcc4 Multi-omics analysis of multiple mission...", "to": "official", "width": 1}, {"from": "\ud83d\udcc4 Multi-omics analysis of multiple mission...", "to": "website", "width": 1}, {"from": "\ud83d\udcc4 Multi-omics analysis of multiple mission...", "to": "government", "width": 1}, {"from": "\ud83d\udcc4 GeneLab database analyses suggest long-t...", "to": "considered", "width": 1}, {"from": "\ud83d\udcc4 GeneLab database analyses suggest long-t...", "to": "astronauts?", "width": 1}, {"from": "\ud83d\udcc4 GeneLab database analyses suggest long-t...", "to": "cardiac", "width": 1}, {"from": "astronauts?", "to": "\ud83d\udcc4 Aging and putative frailty biomarkers ar...", "width": 1}, {"from": "\ud83d\udcc4 FAIRness and usability for open-access o...", "to": "sharing", "width": 1}, {"from": "\ud83d\udcc4 FAIRness and usability for open-access o...", "to": "crucial", "width": 1}, {"from": "\ud83d\udcc4 FAIRness and usability for open-access o...", "to": "biological", "width": 1}, {"from": "\ud83d\udcc4 FAIRness and usability for open-access o...", "to": "research", "width": 1}, {"from": "\ud83d\udcc4 FAIRness and usability for open-access o...", "to": "community", "width": 1}, {"from": "\ud83d\udcc4 NASA GeneLab platform utilized for biolo...", "to": "Background", "width": 1}, {"from": "\ud83d\udcc4 NASA GeneLab platform utilized for biolo...", "to": "Ionizing", "width": 1}, {"from": "\ud83d\udcc4 NASA GeneLab platform utilized for biolo...", "to": "galactic", "width": 1}, {"from": "\ud83d\udcc4 NASA GeneLab platform utilized for biolo...", "to": "factors", "width": 1}, {"from": "\ud83d\udcc4 Circulating miRNA spaceflight signature ...", "to": "identified", "width": 1}, {"from": "\ud83d\udcc4 Circulating miRNA spaceflight signature ...", "to": "validated", "width": 1}, {"from": "\ud83d\udcc4 Circulating miRNA spaceflight signature ...", "to": "spaceflight-associated", "width": 1}, {"from": "\ud83d\udcc4 Circulating miRNA spaceflight signature ...", "to": "microRNA", "width": 1}, {"from": "\ud83d\udcc4 Circulating miRNA spaceflight signature ...", "to": "miRNA", "width": 1}, {"from": "\ud83d\udcc4 Machine learning algorithm to characteri...", "to": "Antimicrobial", "width": 1}, {"from": "\ud83d\udcc4 Machine learning algorithm to characteri...", "to": "resistance", "width": 1}, {"from": "\ud83d\udcc4 Machine learning algorithm to characteri...", "to": "detrimental", "width": 1}, {"from": "\ud83d\udcc4 Machine learning algorithm to characteri...", "to": "equally", "width": 1}, {"from": "\ud83d\udcc4 Machine learning algorithm to characteri...", "to": "concerning", "width": 1}, {"from": "\ud83d\udcc4 Extraterrestrial Gynecology: Could Space...", "to": "extremely", "width": 1}, {"from": "\ud83d\udcc4 Extraterrestrial Gynecology: Could Space...", "to": "hostile", "width": 1}, {"from": "\ud83d\udcc4 Muscle atrophy phenotype gene expression...", "to": "expansion", "width": 1}, {"from": "\ud83d\udcc4 Muscle atrophy phenotype gene expression...", "to": "hampered", "width": 1}, {"from": "\ud83d\udcc4 Muscle atrophy phenotype gene expression...", "to": "physiological", "width": 1}, {"from": "\ud83d\udcc4 Muscle atrophy phenotype gene expression...", "to": "spaceflight", "width": 1}, {"from": "\ud83d\udcc4 Muscle atrophy phenotype gene expression...", "to": "affected", "width": 1}, {"from": "\ud83d\udcc4 Chromosomal positioning and epigenetic a...", "to": "Despite", "width": 1}, {"from": "\ud83d\udcc4 Chromosomal positioning and epigenetic a...", "to": "surging", "width": 1}, {"from": "\ud83d\udcc4 Chromosomal positioning and epigenetic a...", "to": "interest", "width": 1}, {"from": "\ud83d\udcc4 Chromosomal positioning and epigenetic a...", "to": "decades", "width": 1}, {"from": "\ud83d\udcc4 Chromosomal positioning and epigenetic a...", "to": "impacts", "width": 1}, {"from": "\ud83d\udcc4 A comprehensive SARS-CoV-2 and COVID-19 ...", "to": "COVID-19", "width": 1}, {"from": "\ud83d\udcc4 A comprehensive SARS-CoV-2 and COVID-19 ...", "to": "disease", "width": 1}, {"from": "\ud83d\udcc4 A comprehensive SARS-CoV-2 and COVID-19 ...", "to": "SARS-CoV-2", "width": 1}, {"from": "\ud83d\udcc4 A comprehensive SARS-CoV-2 and COVID-19 ...", "to": "significant", "width": 1}, {"from": "\ud83d\udcc4 A comprehensive SARS-CoV-2 and COVID-19 ...", "to": "morbidity", "width": 1}, {"from": "\ud83d\udcc4 Aging and putative frailty biomarkers ar...", "to": "inherent", "width": 1}, {"from": "\ud83d\udcc4 Aging and putative frailty biomarkers ar...", "to": "health", "width": 1}, {"from": "\ud83d\udcc4 Aging and putative frailty biomarkers ar...", "to": "leading", "width": 1}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "forceAtlas2Based": {
+            "avoidOverlap": 0,
+            "centralGravity": 0.01,
+            "damping": 0.4,
+            "gravitationalConstant": -50,
+            "springConstant": 0.08,
+            "springLength": 100
+        },
+        "solver": "forceAtlas2Based",
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+                      network.on("stabilizationProgress", function(params) {
+                          document.getElementById('loadingBar').removeAttribute("style");
+                          var maxWidth = 496;
+                          var minWidth = 20;
+                          var widthFactor = params.iterations/params.total;
+                          var width = Math.max(minWidth,maxWidth * widthFactor);
+                          document.getElementById('bar').style.width = width + 'px';
+                          document.getElementById('text').innerHTML = Math.round(widthFactor*100) + '%';
+                      });
+                      network.once("stabilizationIterationsDone", function() {
+                          document.getElementById('text').innerHTML = '100%';
+                          document.getElementById('bar').style.width = '496px';
+                          document.getElementById('loadingBar').style.opacity = 0;
+                          // really clean the dom element
+                          setTimeout(function () {document.getElementById('loadingBar').style.display = 'none';}, 500);
+                      });
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

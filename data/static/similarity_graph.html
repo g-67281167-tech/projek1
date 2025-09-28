@@ -1,0 +1,164 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 Mice in Bion-M 1 space mission: training...", "label": "\ud83d\udcc4 Mice in Bion-M 1 space mission: training...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 From the bench to exploration medicine: ...", "label": "\ud83d\udcc4 From the bench to exploration medicine: ...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 Extraterrestrial Gynecology: Could Space...", "label": "\ud83d\udcc4 Extraterrestrial Gynecology: Could Space...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 GeneLab database analyses suggest long-t...", "label": "\ud83d\udcc4 GeneLab database analyses suggest long-t...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 High-precision method for cyclic loading...", "label": "\ud83d\udcc4 High-precision method for cyclic loading...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 Microgravity induces pelvic bone loss th...", "label": "\ud83d\udcc4 Microgravity induces pelvic bone loss th...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 Stem Cell Health and Tissue Regeneration...", "label": "\ud83d\udcc4 Stem Cell Health and Tissue Regeneration...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 Spaceflight Modulates the Expression of ...", "label": "\ud83d\udcc4 Spaceflight Modulates the Expression of ...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 Microgravity Reduces the Differentiation...", "label": "\ud83d\udcc4 Microgravity Reduces the Differentiation...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 Dose- and Ion-Dependent Effects in the O...", "label": "\ud83d\udcc4 Dose- and Ion-Dependent Effects in the O...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 Microgravity validation of a novel syste...", "label": "\ud83d\udcc4 Microgravity validation of a novel syste...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 Toll mediated infection response is alte...", "label": "\ud83d\udcc4 Toll mediated infection response is alte...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 A comprehensive SARS-CoV-2 and COVID-19 ...", "label": "\ud83d\udcc4 A comprehensive SARS-CoV-2 and COVID-19 ...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 Aging and putative frailty biomarkers ar...", "label": "\ud83d\udcc4 Aging and putative frailty biomarkers ar...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 Root growth movements: Waving and skewin...", "label": "\ud83d\udcc4 Root growth movements: Waving and skewin...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 Machine learning algorithm to characteri...", "label": "\ud83d\udcc4 Machine learning algorithm to characteri...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 Muscle atrophy phenotype gene expression...", "label": "\ud83d\udcc4 Muscle atrophy phenotype gene expression...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 Circulating miRNA spaceflight signature ...", "label": "\ud83d\udcc4 Circulating miRNA spaceflight signature ...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 Chromosomal positioning and epigenetic a...", "label": "\ud83d\udcc4 Chromosomal positioning and epigenetic a...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 Effects of ex vivo ionizing radiation on...", "label": "\ud83d\udcc4 Effects of ex vivo ionizing radiation on...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 FAIRness and usability for open-access o...", "label": "\ud83d\udcc4 FAIRness and usability for open-access o...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 NASA GeneLab platform utilized for biolo...", "label": "\ud83d\udcc4 NASA GeneLab platform utilized for biolo...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 AtRabD2b and AtRabD2c have overlapping f...", "label": "\ud83d\udcc4 AtRabD2b and AtRabD2c have overlapping f...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 Functional redundancy between trans-Golg...", "label": "\ud83d\udcc4 Functional redundancy between trans-Golg...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 TNO1 is involved in salt tolerance and v...", "label": "\ud83d\udcc4 TNO1 is involved in salt tolerance and v...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 Gravitropism and lateral root emergence ...", "label": "\ud83d\udcc4 Gravitropism and lateral root emergence ...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 TNO1, a TGN-localized SNARE-interacting ...", "label": "\ud83d\udcc4 TNO1, a TGN-localized SNARE-interacting ...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 The Drosophila SUN protein Spag4 coopera...", "label": "\ud83d\udcc4 The Drosophila SUN protein Spag4 coopera...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 Absence of gamma-sarcoglycan alters the ...", "label": "\ud83d\udcc4 Absence of gamma-sarcoglycan alters the ...", "shape": "dot", "size": 20}, {"color": "orange", "font": {"color": "black"}, "id": "\ud83d\udcc4 Multi-omics analysis of multiple mission...", "label": "\ud83d\udcc4 Multi-omics analysis of multiple mission...", "shape": "dot", "size": 20}]);
+                  edges = new vis.DataSet([{"from": "\ud83d\udcc4 Mice in Bion-M 1 space mission: training...", "to": "\ud83d\udcc4 From the bench to exploration medicine: ...", "width": 0.10691130241350524}, {"from": "\ud83d\udcc4 Mice in Bion-M 1 space mission: training...", "to": "\ud83d\udcc4 Extraterrestrial Gynecology: Could Space...", "width": 0.0850130110358401}, {"from": "\ud83d\udcc4 Mice in Bion-M 1 space mission: training...", "to": "\ud83d\udcc4 GeneLab database analyses suggest long-t...", "width": 0.08225903606377967}, {"from": "\ud83d\udcc4 Mice in Bion-M 1 space mission: training...", "to": "\ud83d\udcc4 High-precision method for cyclic loading...", "width": 0.08191856507428644}, {"from": "\ud83d\udcc4 Microgravity induces pelvic bone loss th...", "to": "\ud83d\udcc4 Stem Cell Health and Tissue Regeneration...", "width": 0.19798848048193696}, {"from": "\ud83d\udcc4 Microgravity induces pelvic bone loss th...", "to": "\ud83d\udcc4 High-precision method for cyclic loading...", "width": 0.18184639686170578}, {"from": "\ud83d\udcc4 Microgravity induces pelvic bone loss th...", "to": "\ud83d\udcc4 Spaceflight Modulates the Expression of ...", "width": 0.17811664659378343}, {"from": "\ud83d\udcc4 Microgravity induces pelvic bone loss th...", "to": "\ud83d\udcc4 Microgravity Reduces the Differentiation...", "width": 0.1465712524909797}, {"from": "\ud83d\udcc4 Microgravity induces pelvic bone loss th...", "to": "\ud83d\udcc4 Dose- and Ion-Dependent Effects in the O...", "width": 0.14442571144424293}, {"from": "\ud83d\udcc4 Stem Cell Health and Tissue Regeneration...", "to": "\ud83d\udcc4 Microgravity Reduces the Differentiation...", "width": 0.21781488345916625}, {"from": "\ud83d\udcc4 Stem Cell Health and Tissue Regeneration...", "to": "\ud83d\udcc4 Extraterrestrial Gynecology: Could Space...", "width": 0.17368843351553057}, {"from": "\ud83d\udcc4 Stem Cell Health and Tissue Regeneration...", "to": "\ud83d\udcc4 Microgravity validation of a novel syste...", "width": 0.10589560349186547}, {"from": "\ud83d\udcc4 Stem Cell Health and Tissue Regeneration...", "to": "\ud83d\udcc4 From the bench to exploration medicine: ...", "width": 0.07406251071274016}, {"from": "\ud83d\udcc4 Stem Cell Health and Tissue Regeneration...", "to": "\ud83d\udcc4 Toll mediated infection response is alte...", "width": 0.12918765315915806}, {"from": "\ud83d\udcc4 Stem Cell Health and Tissue Regeneration...", "to": "\ud83d\udcc4 A comprehensive SARS-CoV-2 and COVID-19 ...", "width": 0.08843904105997652}, {"from": "\ud83d\udcc4 Stem Cell Health and Tissue Regeneration...", "to": "\ud83d\udcc4 Aging and putative frailty biomarkers ar...", "width": 0.12001475689887256}, {"from": "\ud83d\udcc4 Microgravity Reduces the Differentiation...", "to": "\ud83d\udcc4 Root growth movements: Waving and skewin...", "width": 0.11290975888679065}, {"from": "\ud83d\udcc4 Microgravity validation of a novel syste...", "to": "\ud83d\udcc4 GeneLab database analyses suggest long-t...", "width": 0.11804720788372634}, {"from": "\ud83d\udcc4 Microgravity validation of a novel syste...", "to": "\ud83d\udcc4 Machine learning algorithm to characteri...", "width": 0.10922569039793825}, {"from": "\ud83d\udcc4 Spaceflight Modulates the Expression of ...", "to": "\ud83d\udcc4 Muscle atrophy phenotype gene expression...", "width": 0.16764558357026035}, {"from": "\ud83d\udcc4 Spaceflight Modulates the Expression of ...", "to": "\ud83d\udcc4 Toll mediated infection response is alte...", "width": 0.16111535260758594}, {"from": "\ud83d\udcc4 Spaceflight Modulates the Expression of ...", "to": "\ud83d\udcc4 Circulating miRNA spaceflight signature ...", "width": 0.1549621378436377}, {"from": "\ud83d\udcc4 Dose- and Ion-Dependent Effects in the O...", "to": "\ud83d\udcc4 GeneLab database analyses suggest long-t...", "width": 0.20168272617791036}, {"from": "\ud83d\udcc4 Dose- and Ion-Dependent Effects in the O...", "to": "\ud83d\udcc4 Chromosomal positioning and epigenetic a...", "width": 0.1893105937155809}, {"from": "\ud83d\udcc4 Dose- and Ion-Dependent Effects in the O...", "to": "\ud83d\udcc4 Effects of ex vivo ionizing radiation on...", "width": 0.11903695676006079}, {"from": "\ud83d\udcc4 From the bench to exploration medicine: ...", "to": "\ud83d\udcc4 FAIRness and usability for open-access o...", "width": 0.08278130727255201}, {"from": "\ud83d\udcc4 High-precision method for cyclic loading...", "to": "\ud83d\udcc4 Effects of ex vivo ionizing radiation on...", "width": 0.14391210681699274}, {"from": "\ud83d\udcc4 Effects of ex vivo ionizing radiation on...", "to": "\ud83d\udcc4 NASA GeneLab platform utilized for biolo...", "width": 0.11066839411071341}, {"from": "\ud83d\udcc4 AtRabD2b and AtRabD2c have overlapping f...", "to": "\ud83d\udcc4 Functional redundancy between trans-Golg...", "width": 0.11381485784435408}, {"from": "\ud83d\udcc4 AtRabD2b and AtRabD2c have overlapping f...", "to": "\ud83d\udcc4 TNO1 is involved in salt tolerance and v...", "width": 0.0648466304943505}, {"from": "\ud83d\udcc4 AtRabD2b and AtRabD2c have overlapping f...", "to": "\ud83d\udcc4 Gravitropism and lateral root emergence ...", "width": 0.05713316594866773}, {"from": "\ud83d\udcc4 TNO1 is involved in salt tolerance and v...", "to": "\ud83d\udcc4 Gravitropism and lateral root emergence ...", "width": 0.33814724221226383}, {"from": "\ud83d\udcc4 TNO1 is involved in salt tolerance and v...", "to": "\ud83d\udcc4 Root growth movements: Waving and skewin...", "width": 0.21268054927789948}, {"from": "\ud83d\udcc4 TNO1 is involved in salt tolerance and v...", "to": "\ud83d\udcc4 TNO1, a TGN-localized SNARE-interacting ...", "width": 0.21268054927789948}, {"from": "\ud83d\udcc4 TNO1 is involved in salt tolerance and v...", "to": "\ud83d\udcc4 Functional redundancy between trans-Golg...", "width": 0.17010678780424177}, {"from": "\ud83d\udcc4 TNO1 is involved in salt tolerance and v...", "to": "\ud83d\udcc4 The Drosophila SUN protein Spag4 coopera...", "width": 0.10408528536866411}, {"from": "\ud83d\udcc4 Functional redundancy between trans-Golg...", "to": "\ud83d\udcc4 Gravitropism and lateral root emergence ...", "width": 0.16311637495399264}, {"from": "\ud83d\udcc4 Functional redundancy between trans-Golg...", "to": "\ud83d\udcc4 The Drosophila SUN protein Spag4 coopera...", "width": 0.06889653635530281}, {"from": "\ud83d\udcc4 Root growth movements: Waving and skewin...", "to": "\ud83d\udcc4 TNO1, a TGN-localized SNARE-interacting ...", "width": 1.0000000000000002}, {"from": "\ud83d\udcc4 Root growth movements: Waving and skewin...", "to": "\ud83d\udcc4 Gravitropism and lateral root emergence ...", "width": 0.27883768865132236}, {"from": "\ud83d\udcc4 Gravitropism and lateral root emergence ...", "to": "\ud83d\udcc4 TNO1, a TGN-localized SNARE-interacting ...", "width": 0.27883768865132236}, {"from": "\ud83d\udcc4 Gravitropism and lateral root emergence ...", "to": "\ud83d\udcc4 The Drosophila SUN protein Spag4 coopera...", "width": 0.06495138377255723}, {"from": "\ud83d\udcc4 TNO1, a TGN-localized SNARE-interacting ...", "to": "\ud83d\udcc4 TNO1, a TGN-localized SNARE-interacting ...", "width": 1.0000000000000002}, {"from": "\ud83d\udcc4 Toll mediated infection response is alte...", "to": "\ud83d\udcc4 Muscle atrophy phenotype gene expression...", "width": 0.13371230906613693}, {"from": "\ud83d\udcc4 GeneLab database analyses suggest long-t...", "to": "\ud83d\udcc4 NASA GeneLab platform utilized for biolo...", "width": 0.32600002900406866}, {"from": "\ud83d\udcc4 GeneLab database analyses suggest long-t...", "to": "\ud83d\udcc4 Extraterrestrial Gynecology: Could Space...", "width": 0.22366865727733523}, {"from": "\ud83d\udcc4 GeneLab database analyses suggest long-t...", "to": "\ud83d\udcc4 FAIRness and usability for open-access o...", "width": 0.07643211962568805}, {"from": "\ud83d\udcc4 GeneLab database analyses suggest long-t...", "to": "\ud83d\udcc4 Circulating miRNA spaceflight signature ...", "width": 0.12676092530308866}, {"from": "\ud83d\udcc4 GeneLab database analyses suggest long-t...", "to": "\ud83d\udcc4 Machine learning algorithm to characteri...", "width": 0.12148364090773989}, {"from": "\ud83d\udcc4 GeneLab database analyses suggest long-t...", "to": "\ud83d\udcc4 Chromosomal positioning and epigenetic a...", "width": 0.1856494274343668}, {"from": "\ud83d\udcc4 FAIRness and usability for open-access o...", "to": "\ud83d\udcc4 NASA GeneLab platform utilized for biolo...", "width": 0.09851080993499972}, {"from": "\ud83d\udcc4 NASA GeneLab platform utilized for biolo...", "to": "\ud83d\udcc4 Extraterrestrial Gynecology: Could Space...", "width": 0.19367048534496153}, {"from": "\ud83d\udcc4 NASA GeneLab platform utilized for biolo...", "to": "\ud83d\udcc4 Chromosomal positioning and epigenetic a...", "width": 0.17520622669901773}, {"from": "\ud83d\udcc4 NASA GeneLab platform utilized for biolo...", "to": "\ud83d\udcc4 Machine learning algorithm to characteri...", "width": 0.08967949123095238}, {"from": "\ud83d\udcc4 Circulating miRNA spaceflight signature ...", "to": "\ud83d\udcc4 Muscle atrophy phenotype gene expression...", "width": 0.14119689519947629}, {"from": "\ud83d\udcc4 Extraterrestrial Gynecology: Could Space...", "to": "\ud83d\udcc4 Aging and putative frailty biomarkers ar...", "width": 0.1405874560579775}, {"from": "\ud83d\udcc4 Muscle atrophy phenotype gene expression...", "to": "\ud83d\udcc4 Aging and putative frailty biomarkers ar...", "width": 0.1469653040393368}, {"from": "\ud83d\udcc4 A comprehensive SARS-CoV-2 and COVID-19 ...", "to": "\ud83d\udcc4 Aging and putative frailty biomarkers ar...", "width": 0.06973613594201059}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "forceAtlas2Based": {
+            "avoidOverlap": 0,
+            "centralGravity": 0.01,
+            "damping": 0.4,
+            "gravitationalConstant": -50,
+            "springConstant": 0.08,
+            "springLength": 100
+        },
+        "solver": "forceAtlas2Based",
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
